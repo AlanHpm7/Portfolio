@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Experience | Alan Hosseinpour</title>
+  <meta name="description" content="Two co-op terms at Velatron Technologies: test fixtures, a 25 kV hi-pot repair, safety interlocks, and production troubleshooting.">
+
+  <!-- Link preview for LinkedIn, email and messaging apps -->
+  <meta property="og:title" content="Experience | Alan Hosseinpour">
+  <meta property="og:description" content="Two co-op terms at Velatron Technologies: test fixtures, a 25 kV hi-pot repair, safety interlocks, and production troubleshooting.">
+  <meta property="og:image" content="https://alanhpm7.github.io/Portfolio/og-image.jpg">
+  <meta property="og:url" content="https://alanhpm7.github.io/Portfolio/experience.html">
+  <meta property="og:type" content="website">
+
+  <!-- Browser tab icon: "AH" monogram -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23B0662A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EAH%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts and shared styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ Site header (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="index.html">Alan Hosseinpour</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html" aria-current="page">Experience</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="Alan-Hosseinpour-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ Page header ============ -->
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Experience</div>
+        <h1>Co-op at Velatron Technologies</h1>
+        <p class="lead">Velatron makes transformers, inductors and coils in Kitchener. I worked two terms there, on test equipment, production support and machine safety.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <!-- ============ Second term (most recent first) ============ -->
+        <article class="role">
+          <div class="role-head">
+            <h2>Electrical/Electronic Engineering Intern (Co-op)</h2>
+            <span class="dates">Sept to Dec 2025</span>
+          </div>
+          <div class="company">Velatron Technologies &middot; Kitchener, ON &middot; second term</div>
+
+          <p>This term moved from testing parts to designing and fixing the equipment around them.</p>
+
+          <h3>What I did</h3>
+          <ul>
+            <li><strong>Safety interlock for a rolling station.</strong> Designed the circuit with a mechanical co-op who built the enclosure: a mode switch, pressure and limit switches, status LEDs, and a solenoid that locks the roller until the setup is right. Drew it in KiCad and simulated it in LTspice.</li>
+            <li><strong>Tracked down an intermittent fault</strong> in that circuit by testing each part of the signal path, and traced it to a bad contact inside the rotary switch.</li>
+            <li><strong>Repaired a 25 kV hi-pot tester.</strong> Restored its discharge-to-ground mechanism, then fixed arcing at full voltage by widening the air gap and insulating the live lever. It held a 3-minute 25 kV test before going back into production.</li>
+            <li><strong>Production support:</strong> batch testing of 90 to 150 parts at a time, replacing a failed solid-state relay in a production oven, and setting up a new wire pre-feeder machine.</li>
+            <li><strong>Documentation:</strong> wrote operations manuals with photos for new equipment, trained operators, and modelled fixtures in Alibre Design.</li>
+          </ul>
+
+          <div class="photo-grid two">
+        <figure class="photo" data-lightbox="img/coop-hipot-enclosure.jpg">
+          <img src="img/coop-hipot-enclosure.jpg" alt="Safety enclosure for the 25 kV hi-pot tester" loading="lazy">
+          <figcaption>Safety enclosure for the 25 kV hi-pot tester.</figcaption>
+        </figure>
+        <figure class="photo" data-lightbox="img/coop-oven-ssr.jpg">
+          <img src="img/coop-oven-ssr.jpg" alt="Replacement solid-state relay in a production oven" loading="lazy">
+          <figcaption>Replacement solid-state relay in a production oven.</figcaption>
+        </figure>
+          </div>
+        </article>
+
+        <!-- ============ First term ============ -->
+        <article class="role">
+          <div class="role-head">
+            <h2>Electrical/Electronic Engineering Intern (Co-op)</h2>
+            <span class="dates">Jan to Apr 2025</span>
+          </div>
+          <div class="company">Velatron Technologies &middot; Kitchener, ON &middot; first term</div>
+
+          <p>Mostly in the transformer and coil test lab, testing parts for production and building the fixtures to test them.</p>
+
+          <h3>What I did</h3>
+          <ul>
+            <li><strong>Test fixtures:</strong> designed fixtures in SolidWorks and 3D-printed them, including a four-unit jig with its own test program so four parts could be tested at once on the Voltech tester.</li>
+            <li><strong>Fixed a test program.</strong> A new component failed every parameter. I checked its pin configuration against the program, found the wrong pin assignments, remapped them, and it passed every test.</li>
+            <li><strong>600 V winding machine:</strong> wired and helped build its control box with another electrical student, then ran its temperature-rise test.</li>
+            <li><strong>Testing for production:</strong> resistance, inductance and hi-pot testing on windings in batches, recording results for traceability.</li>
+            <li><strong>R&amp;D:</strong> tried a vector network analyzer for finding cracked magnetic cores, and modelled an 80 kV Marx generator in Multisim.</li>
+          </ul>
+
+          <div class="photo-grid two">
+        <figure class="photo" data-lightbox="img/coop-test-fixture.jpg">
+          <img src="img/coop-test-fixture.jpg" alt="3D-printed test fixture for transformer and coil testing" loading="lazy">
+          <figcaption>3D-printed test fixture for coil testing.</figcaption>
+        </figure>
+        <figure class="photo" data-lightbox="img/coop-winder-control-box.jpg">
+          <img src="img/coop-winder-control-box.jpg" alt="Control box mounted beside winding equipment" loading="lazy">
+          <figcaption>Control box for the 600 V winding machine.</figcaption>
+        </figure>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Site footer (same on every page) ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div>Alan Hosseinpour &middot; Kitchener, Ontario</div>
+      <div class="footer-links">
+        <a href="mailto:Alanhosseinpour1@gmail.com">Alanhosseinpour1@gmail.com</a>
+        <a href="tel:+12265078849">(226) 507-8849</a>
+        <a href="https://www.linkedin.com/in/alan-hosseinpour-70754825a" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="Alan-Hosseinpour-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Photo enlarging (lightbox) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

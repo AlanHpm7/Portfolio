@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Projects | Alan Hosseinpour</title>
+  <meta name="description" content="PortaPill automated pill dispenser, a networked elevator controller over CAN bus, and a custom-PCB robot platform.">
+
+  <!-- Link preview for LinkedIn, email and messaging apps -->
+  <meta property="og:title" content="Projects | Alan Hosseinpour">
+  <meta property="og:description" content="PortaPill automated pill dispenser, a networked elevator controller over CAN bus, and a custom-PCB robot platform.">
+  <meta property="og:image" content="https://alanhpm7.github.io/Portfolio/og-image.jpg">
+  <meta property="og:url" content="https://alanhpm7.github.io/Portfolio/projects.html">
+  <meta property="og:type" content="website">
+
+  <!-- Browser tab icon: "AH" monogram -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23B0662A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EAH%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts and shared styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ Site header (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="index.html">Alan Hosseinpour</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="Alan-Hosseinpour-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ Page header ============ -->
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Projects</div>
+        <h1>What I've built</h1>
+        <p class="lead">Five projects from school, most recent first. Each one has a full write-up.</p>
+      </div>
+    </section>
+
+    <!-- ============ Project list ============ -->
+    <section class="section">
+      <div class="container project-list">
+
+        <!-- PortaPill -->
+        <a class="project-item" href="portapill.html">
+          <img src="img/portapill-top.jpg" alt="PortaPill prototype" loading="lazy">
+          <div class="project-item-body">
+            <h2>PortaPill: automated pill dispenser</h2>
+            <div class="meta">Capstone &middot; Jan to Aug 2026 &middot; with Blaise Swan</div>
+            <p>An in-home medication dispenser that checks every dose with two independent sensors before it reports success. Two microcontrollers, a custom PCB, battery backup and a web dashboard hosted on the device.</p>
+            <ul class="tags"><li>RP2350</li><li>ESP32-S3</li><li>C</li><li>Altium</li><li>149/150 passed</li></ul>
+            <span class="more">Read the write-up &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Pill recognition (ML) -->
+        <a class="project-item" href="pill-recognition.html">
+          <div class="stat-panel" aria-hidden="true">
+            <div><strong>92.5%</strong><span>test accuracy</span></div>
+            <div><strong>36.1 ms</strong><span>per image on CPU</span></div>
+            <div><strong>3.5 MB</strong><span>TFLite model</span></div>
+          </div>
+          <div class="project-item-body">
+            <h2>Pill recognition with on-device ML</h2>
+            <div class="meta">Technical elective &middot; Summer 2026 &middot; with Blaise Swan</div>
+            <p>A camera check for the dispenser: a MobileNetV3 image classifier exported to a 3.5 MB TensorFlow Lite model. 92.5% accuracy and 36.1 ms per image on a laptop CPU, plus a controlled test of how well it handles pills from a new manufacturer.</p>
+            <ul class="tags"><li>Python</li><li>TensorFlow</li><li>TFLite</li><li>OpenCV</li><li>statistics</li></ul>
+            <span class="more">Read the write-up &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Elevator -->
+        <a class="project-item" href="elevator.html">
+          <img src="img/elevator-prototype.jpg" alt="Networked elevator prototype" loading="lazy">
+          <div class="project-item-body">
+            <h2>Networked elevator control system</h2>
+            <div class="meta">Engineering Projects VI &middot; Spring to Summer 2025 &middot; with Kyle Dick</div>
+            <p>A small elevator run over CAN bus from a web interface, with every command logged and a hardware-only maintenance mode that keeps working if the network goes down.</p>
+            <ul class="tags"><li>CAN bus</li><li>Raspberry Pi</li><li>STM32</li><li>PHP / MySQL</li><li>C / C++</li></ul>
+            <span class="more">Read the write-up &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Robot platform -->
+        <a class="project-item" href="robot-platform.html">
+          <img src="img/robot-platform.jpg" alt="4WRP robot platform" loading="lazy">
+          <div class="project-item-body">
+            <h2>Bare-metal STM32 drivers and the 4WRP robot</h2>
+            <div class="meta">Embedded Systems Software, Engineering Projects IV and V &middot; Winter to Fall 2024</div>
+            <p>Twelve register-level C drivers for an STM32F303 with no HAL, two robot boards I designed in Altium, and obstacle avoidance with a tuned PD loop on top.</p>
+            <ul class="tags"><li>STM32</li><li>register-level C</li><li>Keil</li><li>Altium</li><li>PD / PI control</li></ul>
+            <span class="more">Read the write-up &rarr;</span>
+          </div>
+        </a>
+
+        <!-- RS-232 messaging -->
+        <a class="project-item" href="rs232-messaging.html">
+          <img src="img/rs232-frame.jpg" alt="RS-232 messaging system frame diagram" loading="lazy" style="object-fit:contain;background:#fff;">
+          <div class="project-item-body">
+            <h2>RS-232 text and audio messaging</h2>
+            <div class="meta">Engineering Project III &middot; Fall 2023</div>
+            <p>Text and recorded audio sent between two PCs over a serial link in C, with Huffman compression, a message queue and a check that catches corrupted frames. Built mostly on my own after my partner left in week 3.</p>
+            <ul class="tags"><li>C</li><li>RS-232</li><li>data structures</li><li>compression</li></ul>
+            <span class="more">Read the write-up &rarr;</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Site footer (same on every page) ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div>Alan Hosseinpour &middot; Kitchener, Ontario</div>
+      <div class="footer-links">
+        <a href="mailto:Alanhosseinpour1@gmail.com">Alanhosseinpour1@gmail.com</a>
+        <a href="tel:+12265078849">(226) 507-8849</a>
+        <a href="https://www.linkedin.com/in/alan-hosseinpour-70754825a" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="Alan-Hosseinpour-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Photo enlarging (lightbox) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

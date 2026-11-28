@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>RS-232 Messaging System | Alan Hosseinpour</title>
+  <meta name="description" content="Text and audio messaging between two PCs over RS-232 in C, with Huffman compression, a FIFO message queue and frame error checking.">
+
+  <!-- Link preview for LinkedIn, email and messaging apps -->
+  <meta property="og:title" content="RS-232 Messaging System | Alan Hosseinpour">
+  <meta property="og:description" content="Text and audio messaging between two PCs over RS-232 in C, with Huffman compression, a FIFO message queue and frame error checking.">
+  <meta property="og:image" content="https://alanhpm7.github.io/Portfolio/og-image.jpg">
+  <meta property="og:url" content="https://alanhpm7.github.io/Portfolio/rs232-messaging.html">
+  <meta property="og:type" content="website">
+
+  <!-- Browser tab icon: "AH" monogram -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23B0662A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EAH%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts and shared styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ Site header (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="index.html">Alan Hosseinpour</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="Alan-Hosseinpour-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ Page header ============ -->
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="projects.html">Projects</a></div>
+        <h1>RS-232 text and audio messaging</h1>
+        <div class="meta">Engineering Project III &middot; Fall 2023 &middot; Built mostly on my own after my partner left in week 3</div>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- Step 1: Overview -->
+      <section class="step">
+        <div class="step-number">01</div>
+        <div class="step-body">
+          <h2>Overview</h2>
+          <p>Two PCs, a home station and a receiver station, exchange text messages and recorded audio over an RS-232 serial link. Everything is written in C, from opening and configuring the COM ports to the menus on each side.</p>
+          <figure class="photo fit figure" data-lightbox="img/rs232-frame.jpg">
+            <img src="img/rs232-frame.jpg" alt="Diagram of the two stations and the frame layout" loading="lazy">
+            <figcaption>The two stations and the frame each message travels in.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Step 2: How it works -->
+      <section class="step">
+        <div class="step-number">02</div>
+        <div class="step-body">
+          <h2>How it works</h2>
+          <ul>
+            <li><strong>Frames:</strong> every message starts with a header struct holding sender and receiver IDs, payload type and size, and flags for compression and encryption.</li>
+            <li><strong>Compression:</strong> Huffman coding shrinks text payloads before they go out, and the receiver decompresses them.</li>
+            <li><strong>Queue:</strong> received messages go into a linked-list FIFO queue with dynamically allocated nodes, so they can be read in order later.</li>
+            <li><strong>Error checking:</strong> a voting check on repeated header fields catches frames that were corrupted on the line.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Step 3: Problems I solved -->
+      <section class="step">
+        <div class="step-number">03</div>
+        <div class="step-body">
+          <h2>Problems I solved</h2>
+          <ul class="problems">
+            <li><strong>Serial port setup</strong>Baud rate, data bits and timeouts all have to match on both ends. I wrote an init function for both ports and set read timeouts so the receiver doesn't hang waiting for data.</li>
+            <li><strong>Working alone</strong>My partner left in week 3, so I scoped the project down to what one person could finish well and built it module by module, testing each one before adding the next.</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="More projects">
+        <a href="robot-platform.html">&larr; Previous: STM32 drivers and robot</a>
+        <a href="projects.html">All projects &rarr;</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- ============ Site footer (same on every page) ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div>Alan Hosseinpour &middot; Kitchener, Ontario</div>
+      <div class="footer-links">
+        <a href="mailto:Alanhosseinpour1@gmail.com">Alanhosseinpour1@gmail.com</a>
+        <a href="tel:+12265078849">(226) 507-8849</a>
+        <a href="https://www.linkedin.com/in/alan-hosseinpour-70754825a" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="Alan-Hosseinpour-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Photo enlarging (lightbox) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

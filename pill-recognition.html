@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Pill Recognition with On-Device ML | Alan Hosseinpour</title>
+  <meta name="description" content="A MobileNetV3 pill classifier exported to a 3.5 MB TensorFlow Lite model: 92.5% accuracy, 36.1 ms inference, and a cross-manufacturer generalization experiment.">
+
+  <!-- Link preview for LinkedIn, email and messaging apps -->
+  <meta property="og:title" content="Pill Recognition with On-Device ML | Alan Hosseinpour">
+  <meta property="og:description" content="A MobileNetV3 pill classifier exported to a 3.5 MB TensorFlow Lite model: 92.5% accuracy, 36.1 ms inference, and a cross-manufacturer generalization experiment.">
+  <meta property="og:image" content="https://alanhpm7.github.io/Portfolio/og-image.jpg">
+  <meta property="og:url" content="https://alanhpm7.github.io/Portfolio/pill-recognition.html">
+  <meta property="og:type" content="website">
+
+  <!-- Browser tab icon: "AH" monogram -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23B0662A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EAH%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts and shared styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ Site header (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="index.html">Alan Hosseinpour</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="Alan-Hosseinpour-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ Page header ============ -->
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="projects.html">Projects</a></div>
+        <h1>Pill recognition with on-device ML</h1>
+        <div class="meta">Advanced technical elective &middot; Summer 2026 &middot; Team of two, with Blaise Swan</div>
+
+        <div class="key-facts">
+          <div class="key-fact"><strong>92.5%</strong><span>accuracy on test images</span></div>
+          <div class="key-fact"><strong>36.1 ms</strong><span>per image on a laptop CPU</span></div>
+          <div class="key-fact"><strong>3.5 MB</strong><span>quantized TFLite model</span></div>
+          <div class="key-fact"><strong>+6.5 pts</strong><span>on unseen manufacturers</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- Step 1: Overview -->
+      <section class="step">
+        <div class="step-number">01</div>
+        <div class="step-body">
+          <h2>Overview</h2>
+          <p>PortaPill checks that a pill came out, but not which pill. This project adds that check: a camera image of the dispensed pill goes through a small neural network that names the medication, and anything it isn't confident about gets flagged instead of guessed.</p>
+          <p>The real question was a practical one: the same medication looks slightly different from one manufacturer to the next, so does a model trained on one supplier's pills still work on another's?</p>
+        </div>
+      </section>
+
+      <!-- Step 2: How it works -->
+      <section class="step">
+        <div class="step-number">02</div>
+        <div class="step-body">
+          <h2>How it works</h2>
+          <ul>
+            <li>A MobileNetV3-Large network, fine-tuned in two phases on pill photos from the NIH pill image collection: first the new classifier head, then the top layers of the network.</li>
+            <li>Exported to TensorFlow Lite with quantization: 3.5 MB, about 8 times smaller than the full model, so it can run on small hardware.</li>
+            <li>An explicit "unknown" class plus a 70% confidence threshold, so unfamiliar pills are flagged for review.</li>
+            <li>Python, TensorFlow and OpenCV, with a live webcam demo, SQLite logging of every prediction, and unit tests.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Step 3: Testing and results -->
+      <section class="step">
+        <div class="step-number">03</div>
+        <div class="step-body">
+          <h2>Testing and results</h2>
+          <p>We trained two identical models, one without images from a held-out photo source and one with them, and tested both on the same 31 images from that source.</p>
+          <ul>
+            <li>Accuracy on the unseen source went from <strong>80.6% to 87.1%</strong> when the training data was more varied, with the biggest gains on the two pills the first model struggled with most.</li>
+            <li>A McNemar test and a 10,000-sample bootstrap showed the gain points the right way but isn't statistically significant with only 31 images. We reported that plainly instead of overselling it.</li>
+            <li>The deployed model scored 92.5% on its own test images and averaged 36.1 ms per image on a CPU, well inside our 200 ms target.</li>
+          </ul>
+          <p><strong>What I learned:</strong> with a small dataset, heavier data augmentation looked better on the validation split but made the model worse on real images, so we kept it moderate. Measuring on the right data mattered more than the headline number.</p>
+          <figure class="photo fit figure" data-lightbox="img/pill-ml-results.jpg">
+            <img src="img/pill-ml-results.jpg" alt="Bar chart of pill classifier accuracy" loading="lazy">
+            <figcaption>Accuracy on unseen-manufacturer images and on the original test set.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Step 4: Next -->
+      <section class="step">
+        <div class="step-number">04</div>
+        <div class="step-body">
+          <h2>What's next</h2>
+          <p>Right now it runs on a laptop webcam. The next step is moving it onto a Raspberry Pi 5 with a camera and ring light inside the dispenser, triggered by the IR sensor when a pill drops.</p>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="More projects">
+        <a href="portapill.html">&larr; Previous: PortaPill</a>
+        <a href="elevator.html">Next: Networked elevator &rarr;</a>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- ============ Site footer (same on every page) ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div>Alan Hosseinpour &middot; Kitchener, Ontario</div>
+      <div class="footer-links">
+        <a href="mailto:Alanhosseinpour1@gmail.com">Alanhosseinpour1@gmail.com</a>
+        <a href="tel:+12265078849">(226) 507-8849</a>
+        <a href="https://www.linkedin.com/in/alan-hosseinpour-70754825a" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="Alan-Hosseinpour-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Photo enlarging (lightbox) -->
+  <script src="js/main.js"></script>
+</body>
+</html>
